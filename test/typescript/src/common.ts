@@ -12,6 +12,7 @@ export const ignored: number = "a";
 export const expected: number = "a";
 
 export const noAwait = async () => 1;
+export const extraAs = "a" as string;
 const save = async (id: string) => {
   await Promise.resolve(id);
 };

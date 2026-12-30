@@ -30,8 +30,10 @@ export default [
         { "ts-expect-error": true },
       ],
       "no-console": ["error", { allow: ["error"] }],
-      // 沒有 await 的 async 不會出錯。在四個專案試過，一百多個都不是問題
+      // 官方推薦的規則裡，只關掉這兩條。它們抓的不是錯：
+      // 沒有 await 的 async 不會出錯；多寫的 as 也不會出錯，照它的建議拿掉，型別反而壞過
       "@typescript-eslint/require-await": "off",
+      "@typescript-eslint/no-unnecessary-type-assertion": "off",
     },
   },
   {
