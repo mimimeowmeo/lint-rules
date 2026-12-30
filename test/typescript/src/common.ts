@@ -11,6 +11,7 @@ export const ignored: number = "a";
 // @ts-expect-error 先這樣就好 ✗ @typescript-eslint/ban-ts-comment
 export const expected: number = "a";
 
+export const noAwait = async () => 1;
 const save = async (id: string) => {
   await Promise.resolve(id);
 };

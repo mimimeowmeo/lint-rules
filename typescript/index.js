@@ -7,7 +7,7 @@ export { ban, NOW, text } from "./rules.js";
 
 /** 測試檔。專案要讓測試不受某一條限制時，可以拿去用 */
 export const TESTS = [
-  "**/*.{test,spec}.*",
+  "**/*.{test,spec}.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
   "**/{test,tests,__tests__}/**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}",
 ];
 
@@ -30,6 +30,8 @@ export default [
         { "ts-expect-error": true },
       ],
       "no-console": ["error", { allow: ["error"] }],
+      // 沒有 await 的 async 不會出錯。在四個專案試過，一百多個都不是問題
+      "@typescript-eslint/require-await": "off",
     },
   },
   {
@@ -44,6 +46,16 @@ export default [
   },
   {
     files: TESTS,
-    rules: { "lint-rules/skipped-test": "error" },
+    rules: {
+      "lint-rules/skipped-test": "error",
+      // 測試裡的假資料常常沒有寫清楚型別。寫錯了測試就會失敗，不用再擋一次
+      "@typescript-eslint/no-base-to-string": "off",
+      "@typescript-eslint/no-unsafe-argument": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
+      "@typescript-eslint/no-unsafe-call": "off",
+      "@typescript-eslint/no-unsafe-member-access": "off",
+      "@typescript-eslint/no-unsafe-return": "off",
+      "@typescript-eslint/unbound-method": "off",
+    },
   },
 ];

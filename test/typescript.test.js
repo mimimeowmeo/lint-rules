@@ -28,6 +28,10 @@ for (const { filePath, messages } of results)
     assert.deepEqual(actual(messages).sort(), expected(filePath).sort());
   });
 
+test("只檢查程式，不檢查 .json", () => {
+  for (const { filePath } of results) assert.match(filePath, /\.(js|tsx?)$/);
+});
+
 test("每一條自己寫的規則都有試過", async () => {
   const { default: plugin } = await import("../typescript/rules.js");
   const tried = results.flatMap((r) => expected(r.filePath)).join("\n");

@@ -14,6 +14,7 @@ export function Effects({ load, id }: { load: (id: string) => void; id: string }
 export function Html({ name }: { name: string }) {
   document.body.innerHTML = name; // ✗ lint-rules/raw-html ✗ react-hooks/immutability
   document.body.insertAdjacentHTML("beforeend", name); // ✗ lint-rules/raw-html
+  document.body.innerHTML = ""; // ✗ react-hooks/immutability
   return (
     <>
       <p dangerouslySetInnerHTML={{ __html: name }} /> {/* ✗ lint-rules/raw-html */}
@@ -52,6 +53,13 @@ export function Send({ send }: { send: () => void }) {
       <input
         onKeyDown={(e) => {
           if (e.key === "Escape") send();
+        }}
+      />
+      <div
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") send();
         }}
       />
     </>
