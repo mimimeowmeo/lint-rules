@@ -16,7 +16,7 @@ export default [
   // 不能用註解關掉規則。真的要例外，寫在專案的 eslint.config.js，使用者在 PR 才看得到
   { linterOptions: { noInlineConfig: true } },
   js.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
+  ...tseslint.configs.recommended,
   {
     plugins: { "lint-rules": plugin },
     languageOptions: {
@@ -25,15 +25,12 @@ export default [
       parserOptions: { projectService: true },
     },
     rules: {
+      "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-expect-error": true },
       ],
       "no-console": ["error", { allow: ["error"] }],
-      // 官方推薦的規則裡，只關掉這兩條。它們抓的不是錯：
-      // 沒有 await 的 async 不會出錯；多寫的 as 也不會出錯，照它的建議拿掉，型別反而壞過
-      "@typescript-eslint/require-await": "off",
-      "@typescript-eslint/no-unnecessary-type-assertion": "off",
     },
   },
   {
@@ -50,14 +47,6 @@ export default [
     files: TESTS,
     rules: {
       "lint-rules/skipped-test": "error",
-      // 測試裡的假資料常常沒有寫清楚型別。寫錯了測試就會失敗，不用再擋一次
-      "@typescript-eslint/no-base-to-string": "off",
-      "@typescript-eslint/no-unsafe-argument": "off",
-      "@typescript-eslint/no-unsafe-assignment": "off",
-      "@typescript-eslint/no-unsafe-call": "off",
-      "@typescript-eslint/no-unsafe-member-access": "off",
-      "@typescript-eslint/no-unsafe-return": "off",
-      "@typescript-eslint/unbound-method": "off",
     },
   },
 ];

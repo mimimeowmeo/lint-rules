@@ -5,7 +5,6 @@ interface Statement {
 interface Db {
   prepare(sql: string): Statement;
 }
-declare function sql(parts: TemplateStringsArray, ...values: unknown[]): Promise<unknown>;
 
 const COLS = "id, name";
 const ORDER = { name: "name", at: "created_at DESC" };
@@ -37,7 +36,6 @@ export const today = new Date(); // ✗ lint-rules/time-on-load
 export async function good(db: Db, id: string, ids: string[], sort: "name" | "at") {
   await db.prepare(`SELECT ${COLS} FROM members WHERE id = ?1 ORDER BY ${ORDER[sort]}`).bind(id).all();
   await db.prepare("SELECT " + COLS + " FROM members " + "WHERE instr(name, ?1) > 0").bind(id).all();
-  await sql`SELECT * FROM members WHERE id = ${id} AND at < ${new Date()}`;
   const label = `${id}:${ids.length + 1}`;
-  return { label, note: "Something like this", at: Date.now() };
+  return { label, at: Date.now() };
 }

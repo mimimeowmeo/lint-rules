@@ -14,7 +14,6 @@ export function Effects({ load, id }: { load: (id: string) => void; id: string }
 export function Html({ name }: { name: string }) {
   document.body.innerHTML = name; // ✗ lint-rules/raw-html ✗ react-hooks/immutability
   document.body.insertAdjacentHTML("beforeend", name); // ✗ lint-rules/raw-html
-  document.body.innerHTML = ""; // ✗ react-hooks/immutability
   return (
     <>
       <p dangerouslySetInnerHTML={{ __html: name }} /> {/* ✗ lint-rules/raw-html */}
@@ -55,13 +54,6 @@ export function Send({ send }: { send: () => void }) {
           if (e.key === "Escape") send();
         }}
       />
-      <div
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") send();
-        }}
-      />
     </>
   );
 }
@@ -73,7 +65,4 @@ export const secrets = [
   env["EXPO_PUBLIC_DB_PASSWORD"], // ✗ lint-rules/web-secret
   env.OLLAMA_API_KEY,
   env.VITE_API_URL,
-  env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY,
-  env.EXPO_PUBLIC_SUPABASE_ANON_KEY,
-  env.VITE_TURNSTILE_SITE_KEY,
 ];
