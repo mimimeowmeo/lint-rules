@@ -12,3 +12,5 @@ void test("f", () => {
   // 測試不用管後端的規則，所以這裡可以直接拼
   return Promise.resolve(`SELECT * FROM members WHERE id = '${process.pid}'`);
 });
+// 測試也可以把請求的內容直接變成文字來比對
+export const sent = (init: RequestInit) => String(init.body);

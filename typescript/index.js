@@ -26,6 +26,24 @@ export default [
     },
     rules: {
       "@typescript-eslint/no-floating-promises": "error",
+      // 傳給元件的 async 函式不擋，例如 onClick。React 不會用到它的結果
+      "@typescript-eslint/no-misused-promises": [
+        "error",
+        { checksVoidReturn: { attributes: false } },
+      ],
+      "@typescript-eslint/await-thenable": "error",
+      // 官方預設放過 null 和 undefined，畫面就會印出這兩個字
+      "@typescript-eslint/restrict-template-expressions": [
+        "error",
+        { allowNullish: false },
+      ],
+      "@typescript-eslint/restrict-plus-operands": [
+        "error",
+        { allowNullish: false },
+      ],
+      "@typescript-eslint/no-base-to-string": "error",
+      "no-eval": "error",
+      "@typescript-eslint/no-implied-eval": "error",
       "@typescript-eslint/ban-ts-comment": [
         "error",
         { "ts-expect-error": true },
@@ -47,6 +65,8 @@ export default [
     files: TESTS,
     rules: {
       "lint-rules/skipped-test": "error",
+      // 測試常把假的請求內容變成文字來比對，不會給人看
+      "@typescript-eslint/no-base-to-string": "off",
     },
   },
 ];

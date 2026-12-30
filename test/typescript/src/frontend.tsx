@@ -25,6 +25,12 @@ export function Html({ name }: { name: string }) {
 export function Send({ send }: { send: () => void }) {
   return (
     <>
+      <button
+        onClick={async () => {
+          await Promise.resolve();
+          send();
+        }}
+      />
       <input
         onKeyDown={(e) => {
           if (e.key === "Enter") send(); // ✗ lint-rules/enter-while-typing
